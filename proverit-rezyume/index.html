@@ -204,6 +204,13 @@ body{font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 .faq{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 44px}
 .faq h3{font-size:17px;font-weight:600;line-height:1.35}
 .faq p{margin-top:8px;color:var(--ink);font-size:15.5px}
+.faq-search{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:14px 16px}
+.faq-search input{flex:1;min-width:220px;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-soft);color:var(--ink)}
+.faq-search input:focus{background:var(--paper);outline:3px solid var(--pen);outline-offset:2px}
+.faq-status{flex-basis:100%;font-size:13px;color:var(--ink-soft);min-height:1.5em}
+.faq .card-match{position:relative}
+.faq .card-match::before{content:"";position:absolute;left:-14px;top:4px;bottom:4px;width:3px;background:var(--marker);border-radius:2px}
+@media (max-width:1023px){ .faq .card-match::before{left:-10px} }
 
 /* ---------- Финал ---------- */
 .final{
@@ -345,6 +352,21 @@ body{font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
       "@type": "Question",
       "name": "Нужна регистрация?",
       "acceptedAnswer": {"@type": "Answer", "text": "Нет. Конструктор и проверка работают сразу, без входа и без почты."}
+    },
+    {
+      "@type": "Question",
+      "name": "Что входит в полный разбор?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Готовые строки «было → стало» под вашу вакансию, таблица соответствия требований и строк резюме, сопроводительное письмо и живой замер вашего рынка в день сдачи. Разбор сдаю за сутки, ещё две недели остаюсь на связи. Стоимость — 3 000 ₽."}
+    },
+    {
+      "@type": "Question",
+      "name": "Чем разбор отличается от балла?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Балл показывает шесть мест, где резюме теряет отклик, и что поправить первым. Разбор делает следующий шаг: под вашу вакансию пишет готовые строки — их можно вставить в резюме и откликаться."}
+    },
+    {
+      "@type": "Question",
+      "name": "Кто отвечает за разбор?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Роман Шкляев, автор конструктора. Работаю как самозанятый: на каждую оплату выдаю чек. Связь — Telegram @zzzqb или сообщество ВКонтакте."}
     }
   ]
 }
@@ -580,6 +602,11 @@ body{font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 
   <section class="block" aria-labelledby="h-faq">
     <h2 class="h2" id="h-faq">Вопросы</h2>
+    <div class="faq-search">
+      <input type="text" id="faqQ" maxlength="300" placeholder="Спросите своими словами — например: «сколько стоит разбор?»">
+      <button class="btn btn-primary" id="faqAsk" type="button">Найти</button>
+      <p class="faq-status" id="faqStatus" role="status" aria-live="polite"></p>
+    </div>
     <div class="faq">
       <div>
         <h3>Это проверка резюме на ATS?</h3>
@@ -600,6 +627,22 @@ body{font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
       <div>
         <h3>Нужна регистрация?</h3>
         <p>Нет. Конструктор и проверка работают сразу, без входа и без почты.</p>
+      </div>
+      <div>
+        <h3>Что входит в полный разбор?</h3>
+        <p>Готовые строки «было → стало» под вашу вакансию, таблица соответствия требований и строк резюме, сопроводительное письмо и живой замер вашего рынка в день сдачи. Разбор сдаю за сутки, ещё две недели остаюсь на связи. Стоимость — <a href="#h-ceny">3 000 ₽</a>.</p>
+      </div>
+      <div>
+        <h3>Чем разбор отличается от балла?</h3>
+        <p>Балл показывает шесть мест, где резюме теряет отклик, и что поправить первым. Разбор делает следующий шаг: под вашу вакансию пишет готовые строки — их можно вставить в резюме и откликаться.</p>
+      </div>
+      <div>
+        <h3>Кто отвечает за разбор?</h3>
+        <p>Роман Шкляев, автор конструктора. Работаю как самозанятый: на каждую оплату выдаю чек. Связь — Telegram <a href="https://t.me/zzzqb" target="_blank" rel="noopener noreferrer">@zzzqb</a> или сообщество <a href="https://vk.com/dooffera" target="_blank" rel="noopener noreferrer">ВКонтакте</a>.</p>
+      </div>
+      <div>
+        <h3>Что это за поиск над вопросами?</h3>
+        <p>Поиск по смыслу: печатаете вопрос своими словами — поднимаются самые близкие ответы из этого списка. Работает на маленькой локальной модели, вопрос анонимен, его текст никуда не записывается.</p>
       </div>
     </div>
   </section>
@@ -814,6 +857,44 @@ body{font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
     }finally{
       send.disabled = false;
     }
+  });
+})();
+</script>
+<script>
+"use strict";
+/* Поиск по смыслу в FAQ: вопрос уходит в /rag/search облачного API — только
+   векторный поиск по локальной модели, без генерации. Сервер возвращает три
+   ближайших ответа, JS поднимает соответствующие карточки наверх с латунной
+   чертой. Текст вопроса нигде не сохраняется. */
+(function(){
+  const SEARCH_URL = "https://dooffera-cloud-draft.onrender.com/rag/search";
+  const input = document.getElementById("faqQ");
+  const btn = document.getElementById("faqAsk");
+  const status = document.getElementById("faqStatus");
+  const list = document.querySelector(".faq");
+  if(!input || !btn || !status || !list) return;
+  btn.addEventListener("click", async () => {
+    const q = input.value.trim();
+    if(!q) return;
+    btn.disabled = true;
+    status.textContent = "Ищу в базе… первый запрос после простоя сервиса идёт до минуты.";
+    try{
+      const res = await fetch(SEARCH_URL + "?q=" + encodeURIComponent(q), { headers: { "Accept": "application/json" } });
+      if(!res.ok) throw new Error("bad status " + res.status);
+      const data = await res.json();
+      const cards = Array.from(list.children);
+      const matched = data.matches.map(m => cards[m.index]).filter(Boolean);
+      cards.forEach(c => c.classList.remove("card-match"));
+      matched.slice().reverse().forEach(c => { c.classList.add("card-match"); list.prepend(c); });
+      status.textContent = "Поднял самые близкие ответы — они сверху с латунной чертой. Остальные темы ниже.";
+    }catch(e){
+      status.textContent = "Поиск сейчас не отвечает — ответы ниже читаются как обычно.";
+    }finally{
+      btn.disabled = false;
+    }
+  });
+  input.addEventListener("keydown", e => {
+    if(e.key === "Enter"){ e.preventDefault(); btn.click(); }
   });
 })();
 </script>
