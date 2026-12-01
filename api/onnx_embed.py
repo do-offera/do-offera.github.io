@@ -2,8 +2,7 @@
 
 multilingual-e5-small in int8 ONNX (~120 MB) fits the Render free tier
 (512 MB RAM) where the fp32 sentence-transformers build does not. Prod
-document vectors are produced by this very module locally (export-prod
-script), so question vectors served here stay model-consistent.
+document vectors are produced by this very module locally (export-prod-api.py), so question vectors served here stay model-consistent.
 E5 requires prefixes: "query: " for questions, "passage: " for texts.
 """
 import os
